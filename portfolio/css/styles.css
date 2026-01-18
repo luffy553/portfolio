@@ -1,0 +1,242 @@
+:root{
+  --accent:#1fbf4a;
+  --text:#111;
+  --muted:#555;
+  --card-bg: rgba(255,255,255,0.86);
+  --glass: rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background: url('../images/crumpled.jpg') repeat;
+  background-size: auto;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* Cards used throughout for subtle contrast */
+.card{
+  background:var(--card-bg);
+  padding:18px;
+  border-radius:10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:16px;
+  z-index:30;
+  display:flex;
+  justify-content:center;
+  pointer-events:auto;
+}
+.header-inner{
+  width:94%;
+  max-width:1180px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* Logo */
+.logo-link{display:inline-block}
+.site-logo{
+  width:56px;
+  height:56px;
+  display:block;
+  border-radius:8px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Mobile hamburger */
+.nav-toggle{
+  display:none;
+  background:transparent;
+  border:0;
+  width:44px;
+  height:44px;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.hamburger{
+  width:22px;
+  height:2px;
+  background:#111;
+  display:block;
+  position:relative;
+}
+.hamburger::before, .hamburger::after{
+  content:"";
+  width:22px;
+  height:2px;
+  background:#111;
+  position:absolute;
+  left:0;
+  transition:transform .2s;
+}
+.hamburger::before{top:-7px}
+.hamburger::after{top:7px}
+
+.nav-toggle[aria-expanded="true"] .hamburger{
+  background:transparent;
+}
+.nav-toggle[aria-expanded="true"] .hamburger::before{
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .hamburger::after{
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Navigation */
+.main-nav{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background:transparent;
+  padding:6px 12px;
+  border-radius:22px;
+  font-size:14px;
+  font-weight:600;
+}
+.main-nav .nav-link{
+  color:#111;
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:999px;
+  transition:background .15s;
+}
+.main-nav .nav-link.active{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 2px 0 rgba(0,0,0,0.1);
+}
+.main-nav .divider{color:rgba(0,0,0,0.45); margin:0 6px}
+
+/* Sections */
+.section{
+  padding:48px 6vw;
+  position:relative;
+}
+
+/* ABOUT */
+.about-inner{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  justify-content:space-between;
+}
+.about-left{flex:1 1 60%}
+.about-right{flex:0 0 320px; display:flex; justify-content:center; align-items:flex-start}
+.profile-photo{
+  width:320px;
+  height:auto;
+  object-fit:cover;
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Typography */
+.big-title{
+  font-family: 'Montserrat', sans-serif;
+  font-weight:900;
+  font-size:84px;
+  margin:0 0 8px 0;
+  letter-spacing:-1.8px;
+  line-height:0.95;
+}
+.sub-title{margin:0 0 12px 0; font-size:20px; font-weight:700}
+.lead{font-size:16px; color:var(--muted); margin-bottom:10px}
+
+/* EDUCATION */
+.education-inner{display:flex; gap:22px; align-items:center; justify-content:space-between}
+.edu-image img{width:680px; max-width:100%; border-radius:6px}
+.edu-text{flex:0 0 380px}
+.edu-title{font-weight:700; font-family:'Montserrat'; font-size:22px; margin:0 0 8px}
+.edu-desc{color:var(--muted); line-height:1.7}
+.big-heading-bottom{font-family: 'Montserrat', sans-serif; font-size:96px; margin:40px 0 0 0; opacity:0.95; letter-spacing:-6px}
+
+/* INTERN */
+.intern-overlay-title{position:absolute; top:24px; left:6vw; font-family:'Montserrat'; font-weight:900; font-size:120px; color:rgba(0,0,0,0.12); pointer-events:none; transform:translateY(-20px)}
+.intern-inner{display:flex; gap:22px}
+.intern-left{flex:1;color:var(--muted);line-height:1.7}
+.intern-right{flex:1;padding:14px}
+.intern-right h3{margin-top:0;font-family:'Montserrat';font-size:20px}
+
+/* SKILLS (cards with hover labels) */
+.skills-inner{display:flex; gap:20px; align-items:flex-start; padding:18px}
+.skills-heading-left{font-family:'Montserrat'; font-weight:900; font-size:56px; margin:0 24px 0 0}
+.skills-small{display:block;font-size:30px;margin-top:6px}
+.skills-icons{display:grid; grid-template-columns:repeat(4, 110px); gap:18px; align-items:center}
+
+/* skill card styles (same as previous) */
+.skill{width:110px; height:110px; display:flex; align-items:center; justify-content:center; position:relative; border-radius:12px; background: rgba(255,255,255,0.82); box-shadow: 0 8px 18px rgba(0,0,0,0.08); transition: transform 220ms, box-shadow 220ms; cursor:pointer; overflow:visible}
+.skill:focus{outline:none; box-shadow: 0 10px 22px rgba(0,0,0,0.15), 0 0 0 4px rgba(31,191,74,0.12); transform: translateY(-6px) scale(1.03)}
+.skill-icon{width:64px; height:64px; object-fit:contain; transition: transform 220ms, filter 220ms}
+.skill-label{position:absolute; bottom:8px; left:50%; transform:translate(-50%,8px); background:rgba(0,0,0,0.85); color:white; padding:6px 10px; font-size:13px; border-radius:999px; opacity:0; transition: opacity 220ms, transform 220ms; pointer-events:none; white-space:nowrap}
+.skill:hover, .skill.active, .skill:focus{transform: translateY(-8px) rotate(-4deg) scale(1.08); box-shadow: 0 18px 36px rgba(0,0,0,0.18)}
+.skill:hover .skill-icon, .skill.active .skill-icon, .skill:focus .skill-icon{transform: scale(1.06) rotate(-6deg)}
+.skill:hover .skill-label, .skill.active .skill-label, .skill:focus .skill-label{opacity:1; transform:translate(-50%,0)}
+
+/* PROJECTS */
+.projects-inner{display:flex; flex-direction:column; gap:28px}
+.project{display:grid; grid-template-columns: 1fr 420px; gap:22px; align-items:center}
+.project-image img{width:100%; height:auto; border-radius:8px; box-shadow:0 10px 28px rgba(0,0,0,0.12)}
+.project-title{font-family:'Montserrat'; font-size:36px; margin:0 0 8px}
+.project-desc{color:var(--muted); line-height:1.7}
+
+/* reverse class flips image/text order on desktop */
+.project-row.reverse{grid-template-columns: 420px 1fr}
+.project-text{padding:6px}
+
+/* CONTACT */
+.contact-inner{display:flex; gap:28px; align-items:center; flex-wrap:wrap}
+.contact-photo{width:360px; border-radius:6px}
+.contact-right{flex:1}
+.contact-title{font-family:'Montserrat'; font-size:96px; margin:0 0 8px}
+.contact-details a{color:var(--accent); text-decoration:none}
+
+/* Responsive rules */
+@media (max-width:1100px){
+  .big-title{font-size:72px}
+  .big-heading-bottom{font-size:72px}
+  .skills-heading-left{font-size:48px}
+  .nav-toggle{display:flex}
+  .main-nav{display:none; position:absolute; top:72px; right:6vw; background:var(--card-bg); padding:12px; border-radius:10px; flex-direction:column; gap:6px; box-shadow:0 12px 28px rgba(0,0,0,0.12)}
+  .main-nav.show{display:flex}
+  .project{grid-template-columns: 1fr 300px}
+  .project-row.reverse{grid-template-columns: 300px 1fr}
+  .project-image img{max-height:260px; object-fit:cover}
+  .profile-photo{width:260px}
+  .contact-photo{width:260px}
+}
+
+@media (max-width:720px){
+  .big-title{font-size:48px}
+  .skills-icons{grid-template-columns:repeat(3, 90px)}
+  .about-inner{flex-direction:column-reverse; gap:18px}
+  .education-inner{flex-direction:column}
+  .intern-inner{flex-direction:column}
+  .project{grid-template-columns:1fr}
+  .project-row.reverse{grid-template-columns:1fr}
+  .project-image img{max-height:220px}
+  .contact-inner{flex-direction:column; align-items:flex-start}
+  .contact-title{font-size:56px}
+}
+
+@media (max-width:420px){
+  .big-title{font-size:38px}
+  .skills-heading-left{font-size:32px}
+  .skills-icons{grid-template-columns:repeat(3, 76px)}
+  .skill{width:92px; height:92px}
+  .skill-icon{width:56px; height:56px}
+  .site-logo{width:42px; height:42px}
+  .main-nav{right:4vw}
+}
